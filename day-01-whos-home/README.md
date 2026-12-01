@@ -17,7 +17,7 @@
 
 ## TL;DR
 
-Someone was on McSkidy's workstation after Wareville emptied out for the night. I listed the local accounts and admins, then used Windows Security events **4720** (account created) and **4624** (successful logon) to build a list of suspects. I checked each suspect's alibi against the office Notice Board and Mail. Every suspect had a legitimate reason to be there except one: **`betti_user` (Betti Dangs)**. I disabled that account to contain the threat and got the flag.
+Someone was on McSkidy's workstation after Wareville emptied out for the night. I listed the local accounts and admins, then used Windows Security events **4720** (account created) and **4624** (successful logon) to build a list of suspects. I checked each suspect's alibi against the office Notice Board and Mail. Every suspect had a legitimate reason to be there except one: **`betti_user` (Betti Dangs)**. It was created at 23:47 using the shared Administrator account and used for an RDP logon less than five minutes later. I disabled that account to contain the threat and got the flag.
 
 ---
 
@@ -35,13 +35,23 @@ Wareville emptied out at **18:00 on 30 November**, and McSkidy logged back in at
 
 ![Local users](./images/01-local-users.png)
 
+The machine had eight accounts: the built-in `Administrator` and `Guest`, a service account `svc_backup` (*Nightly backup service account*), and five named users:
+
+| Account | Full name | Description |
+|---------|-----------|-------------|
+| `McSkidy_Admin` | McSkidy | SOC Lead |
+| `vihari` | Vihari | IT Lead |
+| `holly` | Holly | Town Records |
+| `buzz` | Buzz | *(blank)* |
+| `betti_user` | Betti Dangs | *(blank)* |
+
+The first red flag was already visible: `betti_user` has a full name but **no description**, and its naming style (`_user`) doesn't match the other staff accounts.
+
 ### Step 2 — Who are the admins?
 
 **Tool:** Local Users and Groups → **Groups → Administrators**
 
 **Why:** Admin accounts can install software, create other users, turn off security tools and clear logs. An attacker with admin rights can do anything, so this group needs checking straight away.
-
-![Administrators group](./images/02-administrators.png)
 
 ### Step 3 — Who's new? (Event ID 4720)
 
@@ -49,9 +59,23 @@ Wareville emptied out at **18:00 on 30 November**, and McSkidy logged back in at
 
 **Why:** The Users list only shows the accounts that exist *now*. Event 4720 (*A user account was created*) records **when** each account was made and, in the Subject field, **which account created it**. That tells me who created each one, and that's where an intruder shows up.
 
-I opened each 4720 event and noted the new account names and who created them.
+![Filtering for 4720](./images/02-filter-4720.png)
 
-![4720 events](./images/03-event-4720.png)
+The filter returned three account-creation events. I opened each one and read the **Subject** (who created it) and **New Account** (what was created):
+
+| Logged | Created by (Subject) | New account |
+|--------|----------------------|-------------|
+| 18/11/2026 11:20:14 | `vihari` (IT Lead) | `holly` |
+| 29/11/2026 **23:47:36** | **`Administrator`** | **`betti_user`** |
+| 30/11/2026 10:05:22 | `vihari` (IT Lead) | `buzz` |
+
+![4720: buzz created by vihari](./images/03-4720-buzz.png)
+
+![4720: betti_user created by Administrator](./images/04-4720-betti.png)
+
+![4720: holly created by vihari](./images/05-4720-holly.png)
+
+Two of the three accounts were created by the IT Lead during working hours, which is what normal onboarding looks like. `betti_user` stands out: it was created **just before midnight** using the shared built-in **Administrator** account instead of a named admin. Using a shared account hides who actually did it.
 
 ### Step 4 — Who was active last night? (Event ID 4624)
 
@@ -61,7 +85,19 @@ I opened each 4720 event and noted the new account names and who created them.
 
 > The lab uses day/month dates, so `01/12/2026` is 1 December, not 12 January. It's easy to misread this if you're used to US-format timestamps.
 
-![4624 events](./images/04-event-4624.png)
+The filter returned 12 logon events. Going through them, one stood out straight away:
+
+![4624: betti_user RDP logon](./images/06-4624-betti-rdp.png)
+
+| Logged | Account | Logon Type |
+|--------|---------|------------|
+| 29/11/2026 23:52:10 | `betti_user` | **10 (Remote, i.e. RDP)** |
+
+`betti_user` logged on over **RDP** just **4 minutes 34 seconds** after the account was created. Taken together:
+
+> **23:47:36** Administrator creates `betti_user` → **23:52:10** `betti_user` logs in remotely over RDP
+
+That's the classic persistence pattern: create a backdoor account, then use it straight away from another machine.
 
 ### Step 5 — Checking the alibis
 
@@ -71,8 +107,17 @@ I opened each 4720 event and noted the new account names and who created them.
 
 I went through every account from Steps 3 and 4:
 
-- The other suspects all had a clear, legitimate reason in the Notice Board or Mail.
-- **`betti_user` (Betti Dangs)** had **no explanation anywhere**: no announcement, no email, no reason to have an account or to be active overnight.
+- `holly` and `buzz` were created by the IT Lead during the day, and both had a clear, legitimate reason in the Notice Board or Mail.
+- The other overnight logons were also explained.
+- **`betti_user` (Betti Dangs)** had **no explanation anywhere**: no announcement, no email, nobody who asked for the account.
+
+| Evidence | `betti_user` |
+|----------|-------------|
+| Created by | Shared `Administrator` account, not a named admin |
+| Created at | 23:47, outside business hours |
+| First use | RDP logon 4.5 minutes later |
+| Description | Blank |
+| Business reason | None found |
 
 That made `betti_user` the imposter.
 
@@ -83,8 +128,6 @@ That made `betti_user` the imposter.
 **Why disable instead of delete:** Disabling stops the account from being used immediately, and it can be undone if I've got it wrong. It also keeps the account's SID, group memberships and history intact for the rest of the investigation. Deleting it would destroy evidence.
 
 The flag was shown once the right account was disabled.
-
-![Account disabled](./images/05-disabled.png)
 
 ## 3. Answers
 
