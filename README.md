@@ -11,7 +11,7 @@ I'm working towards a SOC analyst / detection engineering role, so on each day I
 | Day | Room | Topic | Write-up | Status |
 |-----|------|-------|----------|--------|
 | 01 | Who's Home? | Windows user account assessment (Event IDs 4720/4624) | [Day 1](./day-01-whos-home/README.md) | ✅ Done |
-| 02 | — | — | — | ⬜ |
+| 02 | Key Under the Mat | Password security: OSINT guessing, cracking, credential stuffing | [Day 2](./day-02-key-under-the-mat/README.md) | ✅ Done |
 | 03 | — | — | — | ⬜ |
 
 ## Repo layout
@@ -19,9 +19,12 @@ I'm working towards a SOC analyst / detection engineering role, so on each day I
 ```
 advent-of-cyber-2026/
 ├── README.md                 # this index
-└── day-01-whos-home/
-    ├── README.md             # write-up for that day
-    └── images/               # screenshots (with flags blurred)
+├── day-01-whos-home/
+│   ├── README.md             # write-up for that day
+│   └── images/               # screenshots (with flags blurred)
+└── day-02-key-under-the-mat/
+    ├── README.md
+    └── images/
 ```
 
 ## About me
