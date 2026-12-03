@@ -18,8 +18,8 @@
 
 This room flips the usual view: you play the **attacker** to see why weak passwords fall. I:
 
-1. Guessed three people's passwords **using only their public social media posts**, on the first try each time (3/3).
-2. Judged 20 passwords against an attacker's cracking checklist: **survives or cracked** (20/20).
+1. Judged 20 passwords against an attacker's cracking checklist: **survives or cracked** (20/20).
+2. Guessed three people's passwords **using only their public social media posts**, on the first try each time (3/3).
 3. Took one **stolen login** and tried it on four other sites. Two of them let me in, because the password was reused.
 4. Fixed it with a **password manager**: one strong master password, and a unique generated password for every site.
 
@@ -27,39 +27,9 @@ The lesson: a password's strength isn't about how complicated it looks. What mat
 
 ---
 
-## Part 1 — The Stalker's Notebook (OSINT password guessing)
+## Part 1 — The Break-In (would it survive the checklist?)
 
-### How the attacker thinks
-
-The room starts with Elf Maya's public profile. Her posts mention her dog **Coco**, turning **32** (so born in **1994**), the **Tigers** and **Bristol**. The attacker turns every detail into guesses (`Coco`, `Coco1`, `Coco!`, `Maya1994`, `Tigers94`, `Bristol30`...).
-
-Maya thought she was being clever with `C0co1994`, swapping the O for a zero. It was still on the guess list, because attackers try those swaps automatically.
-
-![Attacker's guess list for Maya](./images/01-osint-maya-guess-list.png)
-
-### My turn: three profiles, five attempts each
-
-| Profile | Clues in the posts | My first guess | Result |
-|---------|--------------------|----------------|--------|
-| Elf Jake T. | *"Meet Bessie, my new (used) Mustang!"* · *"Class of 2015"* | `bessie2015` | ✅ Correct |
-| Elf Priya K. | *"Milo is judging me again"* (cat) · *"7 years married… 2019"* | `milo2019` | ✅ Correct |
-| Elf Tom R. | His own name · *"State champs in 2011"* | `tom2011` | ✅ Correct |
-
-**Score: 3/3, each on the first attempt.**
-
-![Jake](./images/02-osint-jake.png)
-![Priya](./images/03-osint-priya.png)
-![Tom](./images/04-osint-tom.png)
-
-**Why this works:** people build passwords from what matters to them (**a pet, a partner, a car or a team, plus a meaningful year**), and they post exactly those things publicly. The pattern `name + year` is so common that an attacker only needs a handful of guesses.
-
-**Why it matters for a SOC:** this isn't just a home-user problem. Attackers profile employees on LinkedIn and social media before a targeted attack. With only 5 attempts, they don't need to trigger an account lockout to get in.
-
----
-
-## Part 2 — Break In (would it survive the checklist?)
-
-Next, I sorted 20 passwords by whether they'd survive an attacker's cracking checklist. I scored **20/20**.
+I sorted 20 passwords by whether they'd survive an attacker's cracking checklist. I scored **20/20**.
 
 ![20 passwords](./images/05-checklist-20-passwords.png)
 ![Results](./images/06-checklist-results.png)
@@ -97,6 +67,36 @@ This only holds when the characters or words are **chosen at random**. `Tiger202
 
 ---
 
+## Part 2 — The Stalker's Notebook (OSINT password guessing)
+
+### How the attacker thinks
+
+The challenge starts with Elf Maya's public profile. Her posts mention her dog **Coco**, turning **32** (so born in **1994**), the **Tigers** and **Bristol**. The attacker turns every detail into guesses (`Coco`, `Coco1`, `Coco!`, `Maya1994`, `Tigers94`, `Bristol30`...).
+
+Maya thought she was being clever with `C0co1994`, swapping the O for a zero. It was still on the guess list, because attackers try those swaps automatically.
+
+![Attacker's guess list for Maya](./images/01-osint-maya-guess-list.png)
+
+### My turn: three profiles, five attempts each
+
+| Profile | Clues in the posts | My first guess | Result |
+|---------|--------------------|----------------|--------|
+| Elf Jake T. | *"Meet Bessie, my new (used) Mustang!"* · *"Class of 2015"* | `bessie2015` | ✅ Correct |
+| Elf Priya K. | *"Milo is judging me again"* (cat) · *"7 years married… 2019"* | `milo2019` | ✅ Correct |
+| Elf Tom R. | His own name · *"State champs in 2011"* | `tom2011` | ✅ Correct |
+
+**Score: 3/3, each on the first attempt.**
+
+![Jake](./images/02-osint-jake.png)
+![Priya](./images/03-osint-priya.png)
+![Tom](./images/04-osint-tom.png)
+
+**Why this works:** people build passwords from what matters to them (**a pet, a partner, a car or a team, plus a meaningful year**), and they post exactly those things publicly. The pattern `name + year` is so common that an attacker only needs a handful of guesses.
+
+**Why it matters for a SOC:** this isn't just a home-user problem. Attackers profile employees on LinkedIn and social media before a targeted attack. With only 5 attempts, they don't need to trigger an account lockout to get in.
+
+---
+
 ## Part 3 — The Spare Key (credential reuse)
 
 ### The attack
@@ -127,15 +127,17 @@ I then created a vault for Sam with **one strong master password**, and used **G
 
 With every password unique, the stolen `Sunshine2015` no longer opens anything else, so a breach at one site only exposes that one site.
 
+**MFA is the second layer.** Even if a password is guessed, cracked or stolen, multi-factor authentication means the password alone isn't enough to log in. That's the final point of this challenge: unique passwords limit the damage, and MFA stops a stolen password from working at all.
+
 ---
 
 ## Answers
 
 | # | Question | Answer |
 |---|----------|--------|
-| 1 | | `REDACTED` |
-| 2 | | `REDACTED` |
-| 3 | Flag | `THM{REDACTED}` |
+| 1 | What is the flag for *The Break-In* challenge? | `THM{REDACTED}` |
+| 2 | What is the flag for *The Stalker's Notebook* challenge? | `THM{REDACTED}` |
+| 3 | What is the flag for *The Spare Key* challenge? | `THM{REDACTED}` |
 
 ## Tools & alternatives
 
