@@ -13,7 +13,8 @@ I'm working towards a SOC analyst / detection engineering role, so on each day I
 | 01 | Who's Home? | Windows user account assessment (Event IDs 4720/4624) | [Day 1](./day-01-whos-home/README.md) | ✅ Done |
 | 02 | Key Under the Mat | Password security: OSINT guessing, cracking, credential stuffing | [Day 2](./day-02-key-under-the-mat/README.md) | ✅ Done |
 | 03 | Gone Phishing | Phishing awareness: typosquatting, display-name spoofing, urgency | [Day 3](./day-03-gone-phishing/README.md) | ✅ Done |
-| 04 | — | — | — | ⬜ |
+| 04 | Home Alone | Linux fundamentals: host recon, fake binaries, hardcoded secrets | [Day 4](./day-04-home-alone/README.md) | ✅ Done |
+| 05 | — | — | — | ⬜ |
 
 ## Repo layout
 
@@ -24,7 +25,8 @@ advent-of-cyber-2026/
 │   ├── README.md             # write-up for that day
 │   └── images/               # screenshots (with flags blurred)
 ├── day-02-key-under-the-mat/
-└── day-03-gone-phishing/
+├── day-03-gone-phishing/
+└── day-04-home-alone/
 ```
 
 ## About me
