@@ -16,7 +16,8 @@ I'm working towards a SOC analyst / detection engineering role, so on each day I
 | 04 | Home Alone | Linux fundamentals: host recon, fake binaries, hardcoded secrets | [Day 4](./day-04-home-alone/README.md) | ✅ Done |
 | 05 | Open House | OSINT: robots.txt, exposed pages, document metadata (exiftool) | [Day 5](./day-05-open-house/README.md) | ✅ Done |
 | 06 | hLLM Alone | AI/LLM basics: next-token prediction, hallucination, LLM security | [Day 6](./day-06-hllm-alone/README.md) | ✅ Done |
-| 07 | — | — | — | ⬜ |
+| 07 | Home Page Alone | Web fundamentals: HTML forms, DNS, HTTP, credential-harvesting pages | [Day 7](./day-07-home-page-alone/README.md) | ✅ Done |
+| 08 | — | — | — | ⬜ |
 
 ## Repo layout
 
@@ -30,7 +31,8 @@ advent-of-cyber-2026/
 ├── day-03-gone-phishing/
 ├── day-04-home-alone/
 ├── day-05-open-house/
-└── day-06-hllm-alone/
+├── day-06-hllm-alone/
+└── day-07-home-page-alone/
 ```
 
 ## About me
