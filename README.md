@@ -15,7 +15,8 @@ I'm working towards a SOC analyst / detection engineering role, so on each day I
 | 03 | Gone Phishing | Phishing awareness: typosquatting, display-name spoofing, urgency | [Day 3](./day-03-gone-phishing/README.md) | ✅ Done |
 | 04 | Home Alone | Linux fundamentals: host recon, fake binaries, hardcoded secrets | [Day 4](./day-04-home-alone/README.md) | ✅ Done |
 | 05 | Open House | OSINT: robots.txt, exposed pages, document metadata (exiftool) | [Day 5](./day-05-open-house/README.md) | ✅ Done |
-| 06 | — | — | — | ⬜ |
+| 06 | hLLM Alone | AI/LLM basics: next-token prediction, hallucination, LLM security | [Day 6](./day-06-hllm-alone/README.md) | ✅ Done |
+| 07 | — | — | — | ⬜ |
 
 ## Repo layout
 
@@ -28,7 +29,8 @@ advent-of-cyber-2026/
 ├── day-02-key-under-the-mat/
 ├── day-03-gone-phishing/
 ├── day-04-home-alone/
-└── day-05-open-house/
+├── day-05-open-house/
+└── day-06-hllm-alone/
 ```
 
 ## About me
